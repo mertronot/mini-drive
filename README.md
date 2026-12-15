@@ -2,7 +2,7 @@
 
 **BTÖ-303** · [Ders yönergesi](ders-yonergesi.md)
 
-Klasörler oluşturun, dosya yükleyin ve iki örnek hesap arasında görüntüleme ve düzenleme izinlerini deneyin.
+Mini Drive, dosya ve klasörlerin saklanmasını, paylaşılmasını ve erişim izinlerinin yönetilmesini sağlayan bir web uygulamasıdır. Kullanıcılar paylaşılan içerikler için görüntüleme ve düzenleme yetkileri tanımlayabilir. Sunucu, yükleme sırasında dosya türünü, dosya boyutunu ve kullanıcının kalan depolama alanını denetler.
 
 ## İlk kurulum
 
@@ -20,7 +20,7 @@ npm run dev
 
 [Uygulamayı localhost üzerinde açın](http://localhost:3001). Sunucuyu durdurmak için **Ctrl+C** kullanın. Sonraki açılışlarda proje klasöründe yalnızca `npm run dev` çalıştırın.
 
-## İlk deneme
+## Kullanım
 
 Giriş ekranındaki A ve B düğmeleri yerel örnek hesapları açar. A hesabında **Ders Notları** klasörünü inceleyin. B hesabına geçip **Benimle Paylaşılanlar** bölümüne bakın.
 
@@ -40,4 +40,4 @@ Sunucu açıkken başka bir terminalde `node test-e2e.js`, `node test-10mb.js` v
 
 ---
 
-Bu örnek, derste öğretmen bilgisayarında yapay zekâ desteğiyle geliştirildi. Ders yönergesi özgün ödev koşullarını içerir. Bu sürüm tek bilgisayarda yerel kullanım içindir. Bulut kurulumu gerekmez. Gerçek kişisel verileri ve gizli anahtarları depoya eklemeyin.
+Bu sürüm, bulut hizmeti yapılandırması gerektirmeden yerel ortamda çalışır. Kişisel veriler ve gizli anahtarlar sürüm kontrolü dışında tutulmalıdır.
