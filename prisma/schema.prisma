@@ -1,0 +1,86 @@
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id             String    @id @default(cuid())
+  name           String
+  email          String    @unique
+  password       String
+  usedStorage    Int       @default(0) // bytes used (max 20MB = 20 * 1024 * 1024)
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  folders        Folder[]
+  files          File[]
+  sharesCreated  Share[]   @relation("OwnerShares")
+  sharesReceived Share[]   @relation("TargetUserShares")
+}
+
+model Folder {
+  id          String    @id @default(cuid())
+  name        String
+  userId      String
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  parentId    String?
+  parent      Folder?   @relation("FolderHierarchy", fields: [parentId], references: [id], onDelete: Cascade)
+  subfolders  Folder[]  @relation("FolderHierarchy")
+  files       File[]
+
+  isDeleted   Boolean   @default(false)
+  deletedAt   DateTime?
+  isStarred   Boolean   @default(false)
+  shareToken  String?   @unique // Public link sharing
+
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  shares      Share[]
+}
+
+model File {
+  id          String    @id @default(cuid())
+  name        String
+  storageKey  String    @unique
+  mimeType    String
+  size        Int       // in bytes
+  userId      String
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  folderId    String?
+  folder      Folder?   @relation(fields: [folderId], references: [id], onDelete: Cascade)
+
+  isDeleted   Boolean   @default(false)
+  deletedAt   DateTime?
+  isStarred   Boolean   @default(false)
+  shareToken  String?   @unique // Public link sharing
+
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  shares      Share[]
+}
+
+model Share {
+  id           String    @id @default(cuid())
+  ownerId      String
+  owner        User      @relation("OwnerShares", fields: [ownerId], references: [id], onDelete: Cascade)
+  targetEmail  String
+  targetUserId String?
+  targetUser   User?     @relation("TargetUserShares", fields: [targetUserId], references: [id], onDelete: Cascade)
+  role         String    // "viewer" | "editor"
+  folderId     String?
+  folder       Folder?   @relation(fields: [folderId], references: [id], onDelete: Cascade)
+  fileId       String?
+  file         File?     @relation(fields: [fileId], references: [id], onDelete: Cascade)
+
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  @@unique([targetEmail, folderId])
+  @@unique([targetEmail, fileId])
+}
