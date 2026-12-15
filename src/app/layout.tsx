@@ -3,7 +3,7 @@ import './globals.css';
 
 export const metadata: Metadata = {
   title: 'Mini Drive — Dosya Yönetim Sistemi',
-  description: 'BTÖ-303 Ara Uygulama 6 — Güvenli Bulut Dosya Yönetim Platformu',
+  description: 'BTÖ-303 — Güvenli Bulut Dosya Yönetim Platformu',
 };
 
 export default function RootLayout({

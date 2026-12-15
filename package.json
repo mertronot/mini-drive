@@ -1,7 +1,7 @@
 {
   "name": "mini-drive",
   "version": "1.0.0",
-  "description": "BTÖ-303 Ara Uygulama 6 — Mini Drive",
+  "description": "BTÖ-303 — Mini Drive",
   "scripts": {
     "dev": "next dev -p 3001 -H 127.0.0.1",
     "build": "next build",

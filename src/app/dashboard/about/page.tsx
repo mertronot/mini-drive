@@ -19,7 +19,7 @@ export default function AboutPage() {
           Hakkında ve Mimari Tasarım Kararları
         </h1>
         <p className="text-xs text-slate-500 mt-1">
-          BTÖ-303 Ara Uygulama 6 — Mini Drive projesinin depolama mimarisi, güvenlik ve tasarım kararları.
+          BTÖ-303 — Mini Drive projesinin depolama mimarisi, güvenlik ve tasarım kararları.
         </p>
       </div>
 

@@ -1,6 +1,6 @@
 # Mini Drive
 
-**BTÖ-303 · Ara uygulama 6** · [Ders yönergesi](26-27-bto-303-ara-uygulama-6.md)
+**BTÖ-303** · [Ders yönergesi](ders-yonergesi.md)
 
 Klasörler oluşturun, dosya yükleyin ve iki örnek hesap arasında görüntüleme ve düzenleme izinlerini deneyin.
 
@@ -9,8 +9,8 @@ Klasörler oluşturun, dosya yükleyin ve iki örnek hesap arasında görüntül
 Git, Node.js 24 LTS ve npm gerekir. Aşağıdaki komutları yeni bir klasör oluşturabileceğiniz bir terminalde çalıştırın.
 
 ```bash
-git clone https://github.com/mertronot/bto303-ara-6.git
-cd bto303-ara-6
+git clone https://github.com/mertronot/mini-drive.git
+cd mini-drive
 npm ci
 node setup.cjs
 npx prisma db push
