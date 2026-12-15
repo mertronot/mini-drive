@@ -1,0 +1,22 @@
+node_modules
+# Keep environment variables out of version control
+.env
+
+.env
+.env.*
+!.env.example
+.DS_Store
+*.log
+*.tsbuildinfo
+.next/
+node_modules/
+next-env.d.ts
+.vercel/
+*.db
+*.db-*
+*.pem
+*.key
+/storage/
+
+/docs/ai-log/
+/docs/teslim-kaniti.png
